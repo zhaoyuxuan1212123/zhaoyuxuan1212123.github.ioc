@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宇将军 - 关于我</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Microsoft YaHei", sans-serif;
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #fff;
+        border-bottom: 1px solid #eee;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .logo .code {
+        color: #e63946;
+      }
+      .logo .blog {
+        color: #0066cc;
+      }
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+      .nav-list a {
+        text-decoration: none;
+        color: #333;
+        font-size: 16px;
+      }
+      .nav-list a:hover {
+        color: #e63946;
+        transition: color 0.2s;
+      }
+      body {
+        background-color: #f3f3f3;
+        min-height: 100vh;
+        padding-top: 80px;
+      }
+      /* 个人介绍模块 */
+      .intro-section {
+        background-color: #2c3e50;
+        padding: 60px 30px;
+        color: #fff;
+      }
+      .intro-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        gap: 40px;
+        align-items: center;
+      }
+      .intro-img {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 6px solid #fff;
+      }
+      .intro-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .intro-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      .intro-content h2 span {
+        color: #e63946;
+      }
+      .intro-desc {
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+      .intro-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      .intro-info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .intro-info-item i {
+        color: #e63946;
+        font-size: 1.2rem;
+      }
+
+      .skills-section {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 30px;
+      }
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 50px;
+        color: #333;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: #e63946;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+      .skill-item {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .skill-name {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+        color: #333;
+      }
+      .skill-bar {
+        height: 10px;
+        background-color: #eee;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .skill-progress {
+        height: 100%;
+        background-color: #e63946;
+        border-radius: 5px;
+      }
+
+      .timeline-section {
+        background-color: #fff;
+        padding: 80px 30px;
+      }
+      .timeline-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .timeline-container::after {
+        content: "";
+        position: absolute;
+        width: 6px;
+        background-color: #e63946;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -3px;
+      }
+      .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: 50%;
+      }
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #e63946;
+        border: 4px solid #fff;
+        border-radius: 50%;
+        top: 15px;
+        z-index: 1;
+      }
+      .timeline-left {
+        left: 0;
+      }
+      .timeline-right {
+        left: 50%;
+      }
+      .timeline-left::after {
+        right: -10px;
+      }
+      .timeline-right::after {
+        left: -10px;
+      }
+      .timeline-content {
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .timeline-date {
+        color: #e63946;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .timeline-desc {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .contact-section {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 30px;
+      }
+      .contact-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background-color: #fff;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        min-width: 250px;
+        transition: transform 0.3s;
+      }
+      .contact-item:hover {
+        transform: translateY(-5px);
+      }
+      .contact-item i {
+        font-size: 2rem;
+        color: #e63946;
+      }
+      .contact-info h4 {
+        margin-bottom: 5px;
+        color: #333;
+      }
+      .contact-info p {
+        color: #666;
+      }
+
+      .footer {
+        background-color: #333;
+        color: #fff;
+        padding: 40px 30px;
+        text-align: center;
+      }
+      .footer-copyright {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .footer-social a {
+        color: #ccc;
+        font-size: 1.5rem;
+        transition: color 0.3s;
+      }
+      .footer-social a:hover {
+        color: #e63946;
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+          padding: 10px 20px;
+        }
+        .nav-list {
+          gap: 20px;
+        }
+        body {
+          padding-top: 120px;
+        }
+        .intro-container {
+          flex-direction: column;
+          text-align: center;
+        }
+        .intro-info {
+          grid-template-columns: 1fr;
+        }
+        .timeline-container::after {
+          left: 31px;
+        }
+        .timeline-item {
+          width: 100%;
+          padding-left: 70px;
+          padding-right: 25px;
+        }
+        .timeline-left,
+        .timeline-right {
+          left: 0;
+        }
+        .timeline-left::after,
+        .timeline-right::after {
+          left: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="code">宇</span><span class="blog">将军</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="./首页.html">首页</a></li>
+        <li><a href="./语录.html">语录</a></li>
+        <li><a href="./作品集.html">作品集</a></li>
+        <li><a href="./关于我.html" class="active">关于我</a></li>
+        <li><a href="./经典瞬间.html">经典瞬间</a></li>
+      </ul>
+    </nav>
+
+    <section class="intro-section">
+      <div class="intro-container">
+        <div class="intro-img">
+          <img src="728ca8d0006a060437a6df10c1c26c24.jpg" alt="宇将军" />
+        </div>
+        <div class="intro-content">
+          <h2>个人介绍：<span>宇将军</span></h2>
+          <p class="intro-desc">
+            本名王志宇，网络知名人物，以“霸气语录”和“率性风格”走红全网。凭借真实不做作的言行、鲜明的个人气场，成为网友心中的“个性代表”，传递“做自己”的人生态度。
+          </p>
+          <div class="intro-info">
+            <div class="intro-info-item">
+              <i class="fas fa-user"></i>
+              <span>本名：王志宇</span>
+            </div>
+            <div class="intro-info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>坐标：辽宁沈阳</span>
+            </div>
+            <div class="intro-info-item">
+              <i class="fas fa-star"></i>
+              <span>标签：霸气、真实</span>
+            </div>
+            <div class="intro-info-item">
+              <i class="fas fa-heart"></i>
+              <span>爱好：创作语录、分享生活</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section">
+      <h2 class="section-title">我的技能</h2>
+      <div class="skills-container">
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>语录创作</span>
+            <span>95%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 95%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>个人风格塑造</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 100%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>短视频表现力</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>粉丝互动</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: 85%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <h2 class="section-title">我的里程碑</h2>
+      <div class="timeline-container">
+        <div class="timeline-item timeline-left">
+          <div class="timeline-content">
+            <div class="timeline-date">2022年初</div>
+            <p class="timeline-desc">
+              开始在短视频平台发布个人风格内容，以“霸气语录”初步积累粉丝。
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-right">
+          <div class="timeline-content">
+            <div class="timeline-date">2022年中</div>
+            <p class="timeline-desc">
+              “宇将军”标签走红，相关视频播放量突破千万，成为网络热门人物。
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-left">
+          <div class="timeline-content">
+            <div class="timeline-date">2023年</div>
+            <p class="timeline-desc">
+              发布多组“经典名场面”，个人语录被网友广泛传播、二次创作。
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item timeline-right">
+          <div class="timeline-content">
+            <div class="timeline-date">2024年至今</div>
+            <p class="timeline-desc">
+              持续输出个人风格内容，成为“真实自我”类网红代表人物之一。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <h2 class="section-title">联系我</h2>
+      <div class="contact-container">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div class="contact-info">
+            <h4>邮箱</h4>
+            <p>yujunjiang@example.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-weibo"></i>
+          <div class="contact-info">
+            <h4>微博</h4>
+            <p>宇将军_官方</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-douyin"></i>
+          <div class="contact-info">
+            <h4>抖音</h4>
+            <p>宇将军（本人）</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-copyright">© 2026 宇将军 版权所有</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-weibo"></i></a>
+        <a href="#"><i class="fab fa-douyin"></i></a>
+        <a href="#"><i class="fab fa-qq"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>

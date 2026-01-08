@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宇将军的个人介绍</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Microsoft YaHei", sans-serif;
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #fff;
+        border-bottom: 1px solid #eee;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .logo .code {
+        color: #e63946;
+      }
+      .logo .blog {
+        color: #0066cc;
+      }
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+      .nav-list a {
+        text-decoration: none;
+        color: #333;
+        font-size: 16px;
+      }
+      .nav-list a:hover {
+        color: #e63946;
+        transition: color 0.2s;
+      }
+      body {
+        background-color: #f3f3f3;
+        min-height: 100vh;
+        padding-top: 80px;
+      }
+      .profile-container {
+        display: flex;
+        align-items: center;
+        background-color: #2c3e50;
+        padding: 40px 60px;
+        border-radius: 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        gap: 60px;
+      }
+      .profile-text {
+        flex: 1;
+      }
+      .profile-title {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #fff;
+      }
+      .profile-title span {
+        color: #e63946;
+      }
+      .profile-desc {
+        font-size: 1.1rem;
+        color: #f1f1f1;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #e63946;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: background-color 0.3s;
+      }
+      .btn:hover {
+        background-color: #c02735;
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      .social-icons a {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #f0f2f5;
+        justify-content: center;
+        align-items: center;
+        color: #666;
+        text-decoration: none;
+        font-size: 1.2rem;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      .social-icons a:hover {
+        background-color: #e63946;
+        color: #fff;
+      }
+      .profile-img {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 8px solid #fff;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        animation: float 3s ease-in-out infinite;
+      }
+      .profile-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .articles-section {
+        padding: 80px 60px;
+        background-color: #fff;
+      }
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 50px;
+        color: #333;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: #e63946;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+      .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+      .article-card {
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+      .article-card:hover {
+        transform: translateY(-10px);
+      }
+      .article-content {
+        padding: 20px;
+      }
+      .article-title {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .article-desc {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+      .article-date {
+        font-size: 0.9rem;
+        color: #999;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .article-btn {
+        display: inline-block;
+        background-color: #e63946;
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+      }
+      .article-btn:hover {
+        background-color: #c02735;
+      }
+      .tags-section {
+        padding: 80px 60px;
+        background-color: #f3f3f3;
+        text-align: center;
+      }
+      .tags-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      .tag {
+        padding: 10px 20px;
+        background-color: #fff;
+        border-radius: 30px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        color: #333;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+      .tag:hover {
+        background-color: #e63946;
+        color: #fff;
+        transform: scale(1.05);
+      }
+      .tag.large {
+        font-size: 1.3rem;
+        padding: 12px 24px;
+      }
+      .tag.medium {
+        font-size: 1.1rem;
+      }
+      .footer {
+        background-color: #333;
+        color: #fff;
+        padding: 40px 60px;
+        text-align: center;
+      }
+      .footer-copyright {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+      .footer-record {
+        font-size: 0.8rem;
+        color: #999;
+        margin-bottom: 30px;
+      }
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      .footer-social a {
+        color: #ccc;
+        font-size: 1.5rem;
+        transition: color 0.3s;
+      }
+      .footer-social a:hover {
+        color: #e63946;
+      }
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+          padding: 10px 20px;
+        }
+        .nav-list {
+          gap: 20px;
+        }
+        body {
+          padding-top: 120px;
+        }
+        .profile-container {
+          flex-direction: column;
+          text-align: center;
+          gap: 30px;
+          padding: 30px 20px;
+        }
+        .profile-title {
+          font-size: 2rem;
+        }
+        .profile-img {
+          width: 200px;
+          height: 200px;
+        }
+        .social-icons {
+          justify-content: center;
+        }
+        .articles-section,
+        .tags-section {
+          padding: 50px 20px;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .articles-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="code">宇</span><span class="blog">将军</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="./首页.html">首页</a></li>
+        <li><a href="./语录.html">语录</a></li>
+        <li><a href="./作品集.html">作品集</a></li>
+        <li><a href="./关于我.html">关于我</a></li>
+        <li><a href="./经典瞬间.html">经典瞬间</a></li>
+      </ul>
+    </nav>
+    <div class="profile-container">
+      <div class="profile-text">
+        <h1 class="profile-title">大家好，我是<span>宇将军</span></h1>
+        <p class="profile-desc">
+          宇将军，本名王志宇，网络知名人物，以其鲜明的个人风格和经典语录走红网络。
+          凭借独特的气场和霸气的言行，成为众多网友熟知的网络红人，
+          传递着率性、真实的人生态度。
+        </p>
+        <a href="#" class="btn">了解更多</a>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-weibo"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="profile-img">
+        <img src="728ca8d0006a060437a6df10c1c26c24.jpg" alt="宇将军" />
+      </div>
+    </div>
+    <section class="articles-section">
+      <h2 class="section-title">经典语录</h2>
+      <div class="articles-grid">
+        <div class="article-card">
+          <div class="article-content">
+            <h3 class="article-title">宇将军的人生哲学</h3>
+            <p class="article-desc">
+              分享我对人生的理解和处世之道，以及如何保持自己的风格和态度，不随波逐流。
+            </p>
+            <span class="article-date">2026-01-05</span>
+            <a href="#" class="article-btn">阅读更多</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-content">
+            <h3 class="article-title">那些年的经典瞬间</h3>
+            <p class="article-desc">
+              回顾网络走红的历程，那些让人印象深刻的经典名场面和背后的故事。
+            </p>
+            <span class="article-date">2026-01-03</span>
+            <a href="#" class="article-btn">阅读更多</a>
+          </div>
+        </div>
+        <div class="article-card">
+          <div class="article-content">
+            <h3 class="article-title">给年轻人的建议</h3>
+            <p class="article-desc">
+              结合自身经历，给当代年轻人的成长建议，保持真实，坚持自我，活出自己的态度。
+            </p>
+            <span class="article-date">2026-01-01</span>
+            <a href="#" class="article-btn">阅读更多</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tags-section">
+      <h2 class="section-title">标签与特色</h2>
+      <div class="tags-cloud">
+        <span class="tag large">宇将军</span>
+        <span class="tag large">霸气语录</span>
+        <span class="tag medium">网络红人</span>
+        <span class="tag medium">率性真实</span>
+        <span class="tag">个人风格</span>
+        <span class="tag">经典名场面</span>
+        <span class="tag">人生态度</span>
+        <span class="tag">网红文化</span>
+        <span class="tag">短视频</span>
+        <span class="tag">直播</span>
+        <span class="tag">正能量</span>
+        <span class="tag">真实自我</span>
+      </div>
+    </section>
+    <footer class="footer">
+      <p class="footer-copyright">© 2026 宇将军个人博客 版权所有</p>
+      <p class="footer-record">粤ICP备12345678号-1</p>
+      <div class="footer-social">
+        <a href=" "><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-weibo"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>

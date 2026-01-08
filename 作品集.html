@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宇将军 - 作品集</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Microsoft YaHei", sans-serif;
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #fff;
+        border-bottom: 1px solid #eee;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 999;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .logo .code {
+        color: #e63946;
+      }
+      .logo .blog {
+        color: #0066cc;
+      }
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+      }
+      .nav-list a {
+        text-decoration: none;
+        color: #333;
+        font-size: 16px;
+      }
+      .nav-list a:hover {
+        color: #e63946;
+        transition: color 0.2s;
+      }
+      body {
+        background-color: #f3f3f3;
+        min-height: 100vh;
+        padding-top: 80px;
+      }
+      /* 项目筛选分类样式 */
+      .filter-section {
+        padding: 40px 60px;
+        background-color: #2c3e50;
+        text-align: center;
+      }
+      .filter-title {
+        font-size: 2rem;
+        color: #fff;
+        margin-bottom: 20px;
+      }
+      .filter-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      .filter-tag {
+        padding: 10px 20px;
+        background-color: #fff;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .filter-tag:hover,
+      .filter-tag.active {
+        background-color: #e63946;
+        color: #fff;
+      }
+      /* 项目卡片网格样式 */
+      .projects-section {
+        padding: 80px 60px;
+        background-color: #fff;
+      }
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 50px;
+        color: #333;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 4px;
+        background-color: #e63946;
+        margin: 15px auto;
+        border-radius: 2px;
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+      }
+      .project-card {
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+      .project-card:hover {
+        transform: translateY(-10px);
+      }
+      .project-cover {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .project-content {
+        padding: 20px;
+      }
+      .project-title {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .project-desc {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .tech-tag {
+        padding: 5px 12px;
+        background-color: #e63946;
+        color: #fff;
+        border-radius: 15px;
+        font-size: 0.8rem;
+      }
+      .project-links {
+        display: flex;
+        gap: 10px;
+      }
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 16px;
+        background-color: #333;
+        color: #fff;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: background-color 0.3s;
+      }
+      .project-link:hover {
+        background-color: #e63946;
+      }
+      /* 页脚样式 */
+      .footer {
+        background-color: #333;
+        color: #fff;
+        padding: 40px 60px;
+        text-align: center;
+      }
+      .footer-copyright {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+      .footer-record {
+        font-size: 0.8rem;
+        color: #999;
+        margin-bottom: 30px;
+      }
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      .footer-social a {
+        color: #ccc;
+        font-size: 1.5rem;
+        transition: color 0.3s;
+      }
+      .footer-social a:hover {
+        color: #e63946;
+      }
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          gap: 15px;
+          padding: 10px 20px;
+        }
+        .nav-list {
+          gap: 20px;
+        }
+        body {
+          padding-top: 120px;
+        }
+        .filter-section {
+          padding: 30px 20px;
+        }
+        .projects-section {
+          padding: 50px 20px;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <span class="code">宇</span><span class="blog">将军</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="./首页.html">首页</a></li>
+        <li><a href="./语录.html">语录</a></li>
+        <li><a href="./作品集.html">作品集</a></li>
+        <li><a href="./关于我.html">关于我</a></li>
+        <li><a href="./经典瞬间.html">经典瞬间</a></li>
+      </ul>
+    </nav>
+
+    <section class="filter-section">
+      <h2 class="filter-title">项目分类</h2>
+      <div class="filter-tags">
+        <div class="filter-tag active">全部项目</div>
+        <div class="filter-tag">Web应用</div>
+        <div class="filter-tag">移动端</div>
+        <div class="filter-tag">课程设计</div>
+      </div>
+    </section>
+
+    <section class="projects-section">
+      <h2 class="section-title">宇将军作品展示</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img
+            src="https://picsum.photos/seed/yjj1/600/400"
+            alt="宇将军语录墙"
+            class="project-cover"
+          />
+          <div class="project-content">
+            <h3 class="project-title">宇将军语录墙</h3>
+            <p class="project-desc">
+              收集整理宇将军经典语录的Web应用，支持搜索、分类查看，还原名场面氛围。
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link"
+                ><i class="fas fa-external-link-alt"></i> 在线演示</a
+              >
+              <a href="#" class="project-link"
+                ><i class="fab fa-github"></i> 源码</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img
+            src="https://picsum.photos/seed/yjj2/600/400"
+            alt="经典瞬间相册"
+            class="project-cover"
+          />
+          <div class="project-content">
+            <h3 class="project-title">经典瞬间相册</h3>
+            <p class="project-desc">
+              展示宇将军网络名场面的移动端相册，支持图片放大、分享功能。
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">Vue3</span>
+              <span class="tech-tag">Vant</span>
+              <span class="tech-tag">响应式</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link"
+                ><i class="fas fa-external-link-alt"></i> 在线演示</a
+              >
+              <a href="#" class="project-link"
+                ><i class="fab fa-github"></i> 源码</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img
+            src="https://picsum.photos/seed/yjj3/600/400"
+            alt="个人博客系统"
+            class="project-cover"
+          />
+          <div class="project-content">
+            <h3 class="project-title">个人博客系统</h3>
+            <p class="project-desc">
+              记录宇将军日常分享与感悟的博客平台，支持文章发布、评论互动。
+            </p>
+            <div class="project-tech">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">MongoDB</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-link"
+                ><i class="fas fa-external-link-alt"></i> 在线演示</a
+              >
+              <a href="#" class="project-link"
+                ><i class="fab fa-github"></i> 源码</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-copyright">© 2026 宇将军个人博客 版权所有</p>
+      <p class="footer-record">粤ICP备12345678号-1</p>
+      <div class="footer-social">
+        <a href=" "><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-weibo"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </footer>
+  </body>
+</html>
